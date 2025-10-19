@@ -1,0 +1,23 @@
+type Query{
+      allCustomers:[CustomerResponseDto],
+      getCustomerById(id:Int):CustomerResponseDto
+}
+
+type  Mutation{
+    saveNewCustomer(requestDto:CustomerRequestDto):CustomerResponseDto,
+
+}
+
+input CustomerRequestDto{
+    firstName:String,
+    lastName:String,
+    email:String,
+    password:String
+}
+
+type CustomerResponseDto{
+    id:Int,
+    firstName:String,
+    lastName:String,
+    email:String,
+}

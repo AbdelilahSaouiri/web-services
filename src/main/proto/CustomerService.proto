@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option java_package="net.ensah.webservices.stub";
+option java_multiple_files = true;
+option java_outer_classname = "CustomerServiceProto";
+
+service CustomerService{
+  rpc getAllCustomers(getAllCustomerRequestDto) returns (getAllCustomersResponseDto);
+  rpc getCustomerById(GetCustomerById) returns (CustomerResponseDto);
+  rpc saveNewCustomer(CustomerRequestDto) returns(CustomerResponseDto);
+}
+
+message CustomerRequestDto{
+  string firstName=1;
+  string lastName=2;
+  string email=3;
+  string password=4;
+}
+message CustomerResponseDto{
+  int64 id=1;
+  string firstName=2;
+  string lastName=3;
+  string email=4;
+}
+message getAllCustomersResponseDto{
+  repeated CustomerResponseDto customers=1;
+}
+message getAllCustomerRequestDto{}
+
+message GetCustomerById{
+  int64  id=1;
+}
